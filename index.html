@@ -1183,50 +1183,128 @@ details.opt{grid-column:1/-1}details.opt summary{cursor:pointer;color:var(--mute
     }
     const k = id - 22, s = SUIT[Math.floor(k / 14)], r = k % 14, R = RK[r];
     return { id, major: false, suit: s, name: "".concat(s.n, " ").concat(RANK[r]), kw: "".concat(s.a, "\xB7").concat(R[2]), up: "".concat(s.a, " \uBA74\uC5D0\uC11C ").concat(R[0], " ").concat(s.tip), rev: "".concat(s.a, " \uBA74\uC5D0\uC11C ").concat(R[1]), adv: s.tip, sym: s.sym, num: r < 10 ? r === 0 ? "A" : String(r + 1) : RANK[r][0], rank: r };
-  }, symSvg2 = function(sym, col, n) {
-    const S = (d) => '<path d="'.concat(d, '" fill="none" stroke="').concat(col, '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
-    const one = {
-      cliff: S("M14 46h22l10-16 10 16h10") + '<circle cx="50" cy="16" r="6" fill="'.concat(col, '"/>'),
-      inf: S("M50 30c-8-10-22-10-22 0s14 10 22 0 22-10 22 0-14 10-22 0"),
-      moon: S("M58 14a18 18 0 1 0 0 32 14 14 0 1 1 0-32"),
-      heart: S("M50 46S30 34 30 22a10 10 0 0 1 20-2 10 10 0 0 1 20 2c0 12-20 24-20 24z"),
-      crown: S("M30 42h40l4-24-12 10-12-16-12 16-12-10z"),
-      key: S("M44 18a8 8 0 1 0 0 1M50 22h22M64 22v8M70 22v6"),
-      twin: S("M42 30a10 10 0 1 0 .1 0M58 30a10 10 0 1 0 .1 0"),
-      arrow: S("M30 42 66 16M50 16h16v16"),
-      flame: S("M50 46c-12 0-14-12-6-20 0 6 4 8 6 8-2-10 4-16 8-20 0 10 10 14 6 24-2 5-7 8-14 8z"),
-      lantern: S("M44 18h12M42 22h16l-2 22H44zM50 10v8") + '<circle cx="50" cy="33" r="4" fill="'.concat(col, '"/>'),
-      wheel: S("M50 12a18 18 0 1 0 .1 0M50 12v36M32 30h36M37 17l26 26M63 17 37 43"),
-      scales: S("M50 12v34M36 46h28M30 20h40M30 20l-6 12h12zM70 20l-6 12h12z"),
-      tri: S("M34 16h32L50 44z"),
-      leaf: S("M34 44C34 24 48 14 66 14c0 18-10 30-32 30zM34 44l20-20"),
-      wave: S("M28 24c6-6 10 6 16 0s10 6 16 0 10 6 16 0M28 36c6-6 10 6 16 0s10 6 16 0 10 6 16 0"),
-      chain: S("M40 30a8 8 0 1 0 .1 0M60 30a8 8 0 1 0 .1 0M44 30h12"),
-      tower: S("M42 46V18h16v28M40 18h20l-4-6H44zM47 26h6M47 34h6M64 10l-6 10h6l-6 10"),
-      star: S("M50 10l5 13h14l-11 9 4 14-12-8-12 8 4-14-11-9h14z"),
-      crescent: S("M56 14a16 16 0 1 0 0 30 12 12 0 1 1 0-30M36 50v4M46 50v6M56 50v4"),
-      sun: '<circle cx="50" cy="30" r="10" fill="'.concat(col, '"/>') + S("M50 10v6M50 44v6M30 30h6M64 30h6M36 16l4 4M60 40l4 4M64 16l-4 4M40 40l-4 4"),
-      rise: S("M28 44h44M36 44a14 14 0 0 1 28 0M50 22v-8M40 26l-4-4M60 26l4-4"),
-      wreath: S("M50 12a18 18 0 1 0 .1 0M34 22l-4-4M66 22l4-4M34 38l-4 4M66 38l4 4"),
-      wand: S("M50 10v40M46 16l4-4 4 4M44 26l6 2M56 34l-6 2"),
-      cup: S("M40 14h20c0 12-4 18-10 18s-10-6-10-18zM50 32v10M42 44h16"),
-      sword: S("M50 8v34M42 34h16M50 42v8"),
-      coin: S("M50 14a16 16 0 1 0 .1 0") + S("M50 20l3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z")
-    }[sym] || "";
-    if (n && n > 1 && n <= 10) {
-      const cols = n <= 3 ? 1 : 2, rows = Math.ceil(n / cols), cellH = 84 / rows, sc = Math.min(0.5, cellH / 44);
-      let g = "";
-      for (let i = 0; i < n; i++) {
-        const row = i / cols | 0, col2 = i % cols, lastOdd = cols === 2 && n % 2 === 1 && row === rows - 1;
-        const cx = cols === 1 || lastOdd ? 50 : col2 ? 67 : 33, cy = row * cellH + cellH / 2 - 4;
-        g += '<g transform="translate('.concat((cx - 50 * sc).toFixed(1), " ").concat((cy - 30 * sc).toFixed(1), ") scale(").concat(sc.toFixed(3), ')">').concat(one, "</g>");
-      }
-      return g;
+  }, starPath2 = function(cx, cy, R, r, n, rot) {
+    let d = "";
+    for (let i = 0; i < n * 2; i++) {
+      const a = (rot || -90) * Math.PI / 180 + i * Math.PI / n, rr = i % 2 ? r : R;
+      d += (i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(1) + "," + (cy + rr * Math.sin(a)).toFixed(1);
     }
-    return one;
+    return d + "Z";
+  }, rays2 = function(cx, cy, r1, r2, n, col, w, off) {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const a = (i * 360 / n + (off || 0)) * Math.PI / 180;
+      s += '<line x1="'.concat((cx + r1 * Math.cos(a)).toFixed(1), '" y1="').concat((cy + r1 * Math.sin(a)).toFixed(1), '" x2="').concat((cx + r2 * Math.cos(a)).toFixed(1), '" y2="').concat((cy + r2 * Math.sin(a)).toFixed(1), '" stroke="').concat(col, '" stroke-width="').concat(w, '" stroke-linecap="round"/>');
+    }
+    return s;
+  }, sparkles2 = function(id, n, y0, y1) {
+    const r = rng2(id * 131 + 7);
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const x = 14 + r() * 72, y = y0 + r() * (y1 - y0), k = r();
+      s += k > 0.85 ? '<path d="'.concat(starPath2(x, y, 2.2, 0.7, 4), '" fill="#fff" opacity=".9"/>') : '<circle cx="'.concat(x.toFixed(1), '" cy="').concat(y.toFixed(1), '" r="').concat((0.3 + k * 0.8).toFixed(2), '" fill="#fff" opacity="').concat((0.35 + k * 0.6).toFixed(2), '"/>');
+    }
+    return s;
+  }, suitIcon2 = function(sym, u) {
+    if (sym === "wand") return '<rect x="47.5" y="4" width="5" height="52" rx="2.5" fill="url(#wd'.concat(u, ')"/><path d="M52 14c8-4 10-10 9-14-6 2-9 7-9 14z" fill="#4c9a52"/><path d="M48 24c-8-3-11-8-10-12 6 1 9 6 10 12z" fill="#3f8a46"/><path d="M52 34c6-1 9-5 9-9-5 0-8 4-9 9z" fill="#5fb065"/><circle cx="50" cy="5" r="3" fill="#f4d98b"/>');
+    if (sym === "cup") return '<path d="M34 8h32c0 16-7 26-16 26S34 24 34 8z" fill="url(#gd'.concat(u, ')" stroke="#8a6512" stroke-width=".8"/><ellipse cx="50" cy="8" rx="16" ry="3.2" fill="#fff3c4" stroke="#8a6512" stroke-width=".8"/><ellipse cx="50" cy="8.4" rx="13" ry="2" fill="#5ab0e6"/><rect x="47.6" y="33" width="4.8" height="13" fill="url(#gd').concat(u, ')"/><path d="M38 52c3-5 21-5 24 0z" fill="url(#gd').concat(u, ')" stroke="#8a6512" stroke-width=".8"/><circle cx="50" cy="20" r="2.6" fill="#c4392f"/>');
+    if (sym === "sword") return '<path d="M50 2l3.4 8v32h-6.8V10z" fill="url(#sv'.concat(u, ')" stroke="#6b7280" stroke-width=".6"/><path d="M50 6v35" stroke="#fff" stroke-width=".6" opacity=".7"/><rect x="38" y="41" width="24" height="4" rx="2" fill="url(#gd').concat(u, ')"/><rect x="48" y="45" width="4" height="10" fill="#6b3f1f"/><circle cx="50" cy="57" r="3" fill="url(#gd').concat(u, ')"/>');
+    if (sym === "coin") return '<circle cx="50" cy="30" r="19" fill="url(#gd'.concat(u, ')" stroke="#8a6512" stroke-width="1"/><circle cx="50" cy="30" r="15" fill="none" stroke="#8a6512" stroke-width=".7"/><path d="').concat(starPath2(50, 30, 13, 5.2, 5), '" fill="none" stroke="#7a560f" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="44" cy="22" rx="5" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-30 44 22)"/>');
+    return "";
+  }, defsFor2 = function(u, top, bot) {
+    return '<defs><linearGradient id="sk'.concat(u, '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="').concat(top, '"/><stop offset="1" stop-color="').concat(bot, '"/></linearGradient>\n <linearGradient id="gd').concat(u, '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".45" stop-color="#e2b54a"/><stop offset="1" stop-color="#9a6b12"/></linearGradient>\n <linearGradient id="sv').concat(u, '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8fafc"/><stop offset=".5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#7c8797"/></linearGradient>\n <linearGradient id="wd').concat(u, '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c58b4e"/><stop offset="1" stop-color="#6b3f1f"/></linearGradient>\n <radialGradient id="gl').concat(u, '"><stop offset="0" stop-color="#fff7d6" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe08a" stop-opacity=".35"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>\n <radialGradient id="sn').concat(u, '" cx=".4" cy=".35"><stop offset="0" stop-color="#fffbe6"/><stop offset=".55" stop-color="#ffd166"/><stop offset="1" stop-color="#f08a24"/></radialGradient>\n <radialGradient id="mn').concat(u, '" cx=".4" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d3f0"/></radialGradient>\n <clipPath id="cp').concat(u, '"><rect x="10" y="20" width="80" height="106" rx="4"/></clipPath></defs>');
+  }, majorScene2 = function(id, u) {
+    const G = "url(#gd".concat(u, ")"), glow = (x, y, r) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r="').concat(r, '" fill="url(#gl').concat(u, ')"/>'), hill = (c, y) => '<path d="M10 '.concat(y, 'c14-8 26-8 40-2s26 4 40-4V126H10z" fill="').concat(c, '"/>');
+    switch (id) {
+      case 0:
+        return glow(70, 42, 22) + '<circle cx="70" cy="42" r="9" fill="url(#sn'.concat(u, ')"/>') + '<path d="M10 126V96l18-22 12 14 10-10 16 20 24-30v58z" fill="#e8eef7" opacity=".85"/><path d="M58 126V100h32v26z" fill="#6b4f3a"/><path d="M58 100h32" stroke="#3d2b1f" stroke-width="1"/><path d="M36 112l22-34" stroke="#7a5230" stroke-width="2.2" stroke-linecap="round"/><circle cx="58" cy="77" r="5" fill="#c4392f"/><path d="M28 120c2-6 6-6 8 0" fill="#fff"/>' + '<path d="'.concat(starPath2(26, 104, 4, 1.6, 5), '" fill="#fff"/>');
+      case 1:
+        return glow(50, 46, 26) + '<path d="M50 46c-7-9-19-9-19 0s12 9 19 0 19-9 19 0-12 9-19 0z" fill="none" stroke="'.concat(G, '" stroke-width="3.2"/>') + '<path d="M18 98h64l-5 8H23z" fill="#7a4b2a"/><rect x="22" y="106" width="56" height="20" fill="#5a3620"/>' + '<g transform="translate(13 78) scale(.32)">'.concat(suitIcon2("wand", u), '</g><g transform="translate(27 80) scale(.3)">').concat(suitIcon2("cup", u), '</g><g transform="translate(41 76) scale(.34)">').concat(suitIcon2("sword", u), '</g><g transform="translate(55 80) scale(.3)">').concat(suitIcon2("coin", u), "</g>") + rays2(50, 46, 26, 32, 12, "#ffe7a3", 1, 15);
+      case 2:
+        return '<rect x="16" y="34" width="12" height="92" fill="#20242e"/><rect x="72" y="34" width="12" height="92" fill="#eef1f6"/><rect x="14" y="30" width="16" height="6" fill="#3a3f4d"/><rect x="70" y="30" width="16" height="6" fill="#d7dce5"/><text x="22" y="60" text-anchor="middle" font-size="7" fill="#eef1f6" font-family="Georgia,serif">B</text><text x="78" y="60" text-anchor="middle" font-size="7" fill="#20242e" font-family="Georgia,serif">J</text>' + glow(50, 58, 20) + '<circle cx="50" cy="58" r="13" fill="url(#mn'.concat(u, ')"/><circle cx="56" cy="54" r="12" fill="#1a3a4a"/>') + '<path d="M30 126c4-18 10-30 20-34 10 4 16 16 20 34z" fill="#2f6b8a" opacity=".85"/>' + [0, 1, 2, 3].map((i) => '<circle cx="'.concat(36 + i * 9, '" cy="').concat(100 + i % 2 * 5, '" r="2.4" fill="#c4392f" opacity=".8"/>')).join("");
+      case 3:
+        return glow(50, 44, 22) + '<path d="M50 70S28 58 28 44a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 14-22 26-22 26z" fill="#e85d75"/><path d="M50 44v14M44 52h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="40" r="5" fill="none" stroke="#fff" stroke-width="2"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => {
+          const a = (200 + i * 12) * Math.PI / 180;
+          return '<path d="'.concat(starPath2(50 + 30 * Math.cos(a), 48 + 30 * Math.sin(a), 2.6, 1, 5), '" fill="#fff3c4"/>');
+        }).join("") + hill("#3f7d32", 104) + [18, 28, 72, 82].map((x) => '<path d="M'.concat(x, ' 126V102" stroke="#e2b54a" stroke-width="1.5"/><ellipse cx="').concat(x, '" cy="100" rx="2.2" ry="5" fill="#f4c542"/>')).join("");
+      case 4:
+        return '<path d="M10 100l16-22 12 12 14-26 16 22 10-10 12 24v26H10z" fill="#8c3b2a"/>' + glow(50, 44, 18) + '<path d="M34 60h32l4-22-10 8-10-14-10 14-10-8z" fill="'.concat(G, '" stroke="#8a6512" stroke-width=".8"/>') + [36, 50, 64].map((x) => '<circle cx="'.concat(x, '" cy="').concat(x === 50 ? 32 : 40, '" r="2.4" fill="#c4392f"/>')).join("") + '<rect x="32" y="66" width="36" height="44" rx="3" fill="#6b6f7a"/><rect x="36" y="70" width="28" height="36" rx="2" fill="#8a8f9c"/><circle cx="36" cy="66" r="4" fill="#cbd0da"/><circle cx="64" cy="66" r="4" fill="#cbd0da"/><rect x="28" y="108" width="44" height="6" fill="#4b4f59"/>';
+      case 5:
+        return '<rect x="14" y="40" width="10" height="86" fill="#9aa3b2"/><rect x="76" y="40" width="10" height="86" fill="#9aa3b2"/>' + glow(50, 48, 22) + '<path d="M40 64h20v-6c0-10-4-16-10-22-6 6-10 12-10 22z" fill="'.concat(G, '"/><path d="M41 52h18M42 44h16" stroke="#8a6512" stroke-width="1.6"/><circle cx="50" cy="34" r="2.4" fill="#c4392f"/>') + '<g transform="rotate(-35 50 96)"><circle cx="50" cy="76" r="5" fill="none" stroke="'.concat(G, '" stroke-width="2.4"/><rect x="48.8" y="80" width="2.4" height="30" fill="').concat(G, '"/><rect x="51" y="102" width="6" height="2.6" fill="').concat(G, '"/><rect x="51" y="106" width="4" height="2.6" fill="').concat(G, '"/></g><g transform="rotate(35 50 96)"><circle cx="50" cy="76" r="5" fill="none" stroke="#d7dce5" stroke-width="2.4"/><rect x="48.8" y="80" width="2.4" height="30" fill="#d7dce5"/><rect x="51" y="102" width="6" height="2.6" fill="#d7dce5"/><rect x="51" y="106" width="4" height="2.6" fill="#d7dce5"/></g>');
+      case 6:
+        return glow(50, 38, 20) + '<circle cx="50" cy="38" r="8" fill="url(#sn'.concat(u, ')"/>') + rays2(50, 38, 10, 18, 16, "#fff3c4", 1.2) + '<path d="M50 48c-10 2-22-4-30 4 8 2 16 4 24 10" fill="#fff" opacity=".9"/><path d="M50 48c10 2 22-4 30 4-8 2-16 4-24 10" fill="#fff" opacity=".9"/><path d="M42 96S26 86 26 76a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 10-16 20-16 20z" fill="#e85d75"/><path d="M60 100S44 90 44 80a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 10-16 20-16 20z" fill="#c4392f" opacity=".9"/>' + hill("#5f9e57", 112);
+      case 7:
+        return sparkles2(id, 10, 24, 60) + '<path d="M24 62h52l-6-14H30z" fill="#2a3f7a"/>' + [0, 1, 2, 3, 4].map((i) => '<path d="'.concat(starPath2(32 + i * 9, 54, 2.2, 0.9, 5), '" fill="#fff3c4"/>')).join("") + '<rect x="28" y="62" width="4" height="26" fill="#c8ccd6"/><rect x="68" y="62" width="4" height="26" fill="#c8ccd6"/><rect x="24" y="86" width="52" height="16" rx="2" fill="#5b6b8c"/><path d="M44 92h12M50 86v16" stroke="'.concat(G, '" stroke-width="2"/>') + [30, 70].map((x) => '<circle cx="'.concat(x, '" cy="108" r="9" fill="none" stroke="#3b2a1a" stroke-width="2.6"/><path d="M').concat(x - 9, " 108h18M").concat(x, ' 99v18" stroke="#3b2a1a" stroke-width="1.4"/>')).join("") + '<path d="M10 118h80v8H10z" fill="#7a6a55"/>';
+      case 8:
+        return glow(50, 62, 24) + '<path d="M50 34c-6-8-16-8-16 0s10 8 16 0 16-8 16 0-10 8-16 0z" fill="none" stroke="'.concat(G, '" stroke-width="2.6"/>') + '<path d="M50 98c-16 0-19-16-9-28 0 8 5 10 9 10-2-14 5-22 10-26 0 13 13 18 8 30-2 8-9 14-18 14z" fill="#f4a020"/><path d="M50 98c-8 0-10-8-5-14 0 4 3 5 5 5-1-7 3-11 5-13 0 7 6 9 4 15-1 4-5 7-9 7z" fill="#ffe08a"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
+          const a = i * 40 * Math.PI / 180;
+          return '<circle cx="'.concat((50 + 30 * Math.cos(a)).toFixed(1), '" cy="').concat((80 + 22 * Math.sin(a)).toFixed(1), '" r="3" fill="#e85d75"/><circle cx="').concat((50 + 30 * Math.cos(a)).toFixed(1), '" cy="').concat((80 + 22 * Math.sin(a)).toFixed(1), '" r="1.2" fill="#ffd6de"/>');
+        }).join("");
+      case 9:
+        return sparkles2(id, 18, 22, 70) + '<path d="M10 126V96l14-20 12 14 14-30 16 24 10-12 14 22v32z" fill="#cdd6e6"/><path d="M50 60l6 12-6-4-6 4z" fill="#fff"/>' + glow(54, 64, 18) + '<path d="M50 40v8" stroke="#3b2a1a" stroke-width="1.6"/><path d="M45 48h18l-2 4H47z" fill="#3b3f4a"/><rect x="47" y="52" width="14" height="18" rx="2" fill="#fff1b0" stroke="#3b3f4a" stroke-width="1.4"/><path d="'.concat(starPath2(54, 61, 5, 2, 6), '" fill="#f4a020"/><path d="M45 70h18l-3 4H48z" fill="#3b3f4a"/><path d="M40 52l-6 70" stroke="#7a5230" stroke-width="2.4" stroke-linecap="round"/>');
+      case 10:
+        return '<ellipse cx="22" cy="34" rx="12" ry="6" fill="#fff" opacity=".8"/><ellipse cx="78" cy="118" rx="12" ry="6" fill="#fff" opacity=".8"/>' + glow(50, 74, 34) + '<circle cx="50" cy="74" r="28" fill="#f4e3b5" stroke="'.concat(G, '" stroke-width="3"/><circle cx="50" cy="74" r="20" fill="none" stroke="#8a6512" stroke-width="1"/><circle cx="50" cy="74" r="7" fill="').concat(G, '"/>') + rays2(50, 74, 7, 20, 8, "#8a6512", 1.4, 22.5) + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+          const a = i * 45 * Math.PI / 180;
+          return '<circle cx="'.concat((50 + 24 * Math.cos(a)).toFixed(1), '" cy="').concat((74 + 24 * Math.sin(a)).toFixed(1), '" r="1.8" fill="#c4392f"/>');
+        }).join("");
+      case 11:
+        return '<rect x="14" y="36" width="10" height="90" fill="#7a3f3f"/><rect x="76" y="36" width="10" height="90" fill="#7a3f3f"/><path d="M24 40h52" stroke="#5a2f2f" stroke-width="4"/>' + glow(50, 70, 22) + '<path d="M50 30l3 6v46h-6V36z" fill="url(#sv'.concat(u, ')" stroke="#6b7280" stroke-width=".5"/><rect x="42" y="82" width="16" height="3" rx="1.5" fill="').concat(G, '"/><rect x="48.5" y="85" width="3" height="10" fill="#6b3f1f"/>') + '<path d="M26 60h48" stroke="'.concat(G, '" stroke-width="2"/><path d="M50 56v8" stroke="').concat(G, '" stroke-width="2"/>') + [30, 70].map((x) => '<path d="M'.concat(x, " 60l-7 16M").concat(x, ' 60l7 16" stroke="#e2b54a" stroke-width=".8"/><path d="M').concat(x - 9, ' 76h18a9 5 0 0 1-18 0z" fill="').concat(G, '"/>')).join("");
+      case 12:
+        return hill("#4f7f4a", 112) + '<path d="M24 36h52" stroke="#6b3f1f" stroke-width="5" stroke-linecap="round"/><path d="M30 36v80M70 36v80" stroke="#6b3f1f" stroke-width="4"/><path d="M28 34c-2-4 2-6 4-4M72 34c2-4-2-6-4-4" stroke="#4c9a52" stroke-width="2" fill="none"/>' + glow(50, 88, 18) + '<circle cx="50" cy="88" r="9" fill="none" stroke="#ffe08a" stroke-width="2"/><path d="M50 38v22" stroke="#d9c3a5" stroke-width="1.2"/><path d="M40 60h20L50 80z" fill="#3a5ba0"/><path d="M44 66h12L50 76z" fill="#c4392f"/>';
+      case 13:
+        return '<rect x="10" y="20" width="80" height="70" fill="#2b2f3a" opacity=".25"/>' + glow(50, 92, 26) + '<circle cx="50" cy="96" r="12" fill="url(#sn'.concat(u, ')"/><path d="M10 96h80v30H10z" fill="#2a3442"/><rect x="22" y="72" width="10" height="24" fill="#3b4250"/><rect x="68" y="72" width="10" height="24" fill="#3b4250"/><path d="M21 72h12l-6-6zM67 72h12l-6-6z" fill="#3b4250"/>') + '<path d="M50 44c-3-6-11-5-11 1 0 4 4 6 11 10 7-4 11-6 11-10 0-6-8-7-11-1z" fill="#fff"/><path d="M50 46c-2-3-6-2-6 1 0 2 2 3 6 5 4-2 6-3 6-5 0-3-4-4-6-1z" fill="#f3d6dc"/><path d="M50 56v18" stroke="#4c9a52" stroke-width="1.6"/><path d="M50 64c4-3 8-2 9 0-4 2-7 2-9 0z" fill="#4c9a52"/>';
+      case 14:
+        return glow(50, 40, 18) + '<path d="M50 32l3 6-3-2-3 2z" fill="#fff"/><path d="'.concat(starPath2(50, 40, 7, 3, 4), '" fill="#fff8d6"/>') + '<path d="M10 104c20-4 40 4 80-2v24H10z" fill="#3f88b5"/><path d="M60 126l20-40" stroke="#e8d9a8" stroke-width="5" stroke-linecap="round" opacity=".7"/>' + '<g transform="translate(-14 44) scale(.62)">'.concat(suitIcon2("cup", u), '</g><g transform="translate(46 62) scale(.62)">').concat(suitIcon2("cup", u), '</g><path d="M25 52c10-10 24 0 30 14" stroke="#7fd3ff" stroke-width="3" fill="none" stroke-linecap="round"/>');
+      case 15:
+        return '<rect x="10" y="20" width="80" height="106" fill="#000" opacity=".25"/>' + glow(50, 50, 20) + '<path d="M38 34c-4-8-2-12 2-14-1 6 2 9 6 10zM62 34c4-8 2-12-2-14 1 6-2 9-6 10z" fill="#7f1d1d"/><rect x="34" y="60" width="32" height="12" rx="2" fill="#3b3b3b"/>' + [0, 1, 2, 3, 4].map((i) => '<ellipse cx="'.concat(30 + i * 10, '" cy="').concat(88 + i % 2 * 4, '" rx="5" ry="3.4" fill="none" stroke="#9aa3b2" stroke-width="2"/>')).join("") + [30, 70].map((x) => '<path d="M'.concat(x, ' 126v-22" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="3 2"/>')).join("") + '<path d="M50 44c-4 0-6-4-4-8 1 3 2 3 4 3 0-4 2-6 4-7 0 4 2 6 0 9-1 2-2 3-4 3z" fill="#f59e0b"/>';
+      case 16:
+        return sparkles2(id, 8, 22, 50) + '<path d="M58 22l-14 30h10l-12 26 22-34H52l10-22z" fill="#ffe08a"/><rect x="38" y="54" width="24" height="72" fill="#8a8f9c"/><path d="M38 54h24" stroke="#5a5f6a" stroke-width="2"/>' + [64, 80, 96, 110].map((y) => '<rect x="46" y="'.concat(y, '" width="8" height="8" rx="4" fill="#ffb020"/>')).join("") + '<path d="M34 54l10-12 4 6 6-8 4 6 8-6-4 14z" fill="'.concat(G, '"/><path d="M38 58c-6-6-2-12 2-14 0 6 4 6 6 8M62 58c6-6 2-12-2-14 0 6-4 6-6 8" fill="#f97316"/><path d="M10 120h80v6H10z" fill="#3b3f4a"/>');
+      case 17:
+        return sparkles2(id, 14, 22, 60) + glow(50, 44, 24) + '<path d="'.concat(starPath2(50, 44, 16, 6, 8), '" fill="#fff8d6"/><path d="').concat(starPath2(50, 44, 9, 4, 8, -67.5), '" fill="#ffd166"/>') + [[22, 36], [78, 34], [26, 62], [74, 60], [36, 24], [64, 24], [50, 70]].map(([x, y]) => '<path d="'.concat(starPath2(x, y, 4, 1.6, 8), '" fill="#fff"/>')).join("") + '<path d="M10 100c20-6 40 6 80-2v28H10z" fill="#2f6fa8"/><path d="M20 108c10-3 20 3 30 0M54 116c10-3 20 3 30 0" stroke="#bfe3ff" stroke-width="1" fill="none"/>';
+      case 18:
+        return sparkles2(id, 16, 22, 70) + glow(50, 48, 24) + '<circle cx="50" cy="48" r="15" fill="url(#mn'.concat(u, ')"/><circle cx="56" cy="44" r="13" fill="').concat(MSKY[18][0], '" opacity=".9"/>') + [0, 1, 2, 3, 4, 5].map((i) => '<path d="M'.concat(30 + i * 8, " ").concat(70 + i % 2 * 4, 'l2 4-2 2-2-2z" fill="#ffe08a"/>')).join("") + '<rect x="16" y="76" width="12" height="34" fill="#5b6478"/><rect x="72" y="76" width="12" height="34" fill="#5b6478"/><path d="M15 76h14l-7-8zM71 76h14l-7-8z" fill="#5b6478"/><path d="M10 110c20-4 40 4 80 0v16H10z" fill="#1e3a5f"/><path d="M50 110c-2-8 4-14 0-24" stroke="#e8d9a8" stroke-width="2.4" fill="none" opacity=".7"/>';
+      case 19:
+        return glow(50, 52, 34) + rays2(50, 52, 18, 32, 24, "#fff3c4", 2.2) + rays2(50, 52, 18, 26, 24, "#f59e0b", 1.2, 7.5) + '<circle cx="50" cy="52" r="16" fill="url(#sn'.concat(u, ')"/>') + '<path d="M10 104h80v22H10z" fill="#c69c6d"/><path d="M10 104h80" stroke="#8a6a45" stroke-width="2"/>' + [20, 34, 66, 80].map((x) => '<path d="M'.concat(x, ' 104V90" stroke="#4c9a52" stroke-width="1.6"/><circle cx="').concat(x, '" cy="88" r="5" fill="#f4c542"/><circle cx="').concat(x, '" cy="88" r="2.2" fill="#6b3f1f"/>')).join("");
+      case 20:
+        return '<ellipse cx="50" cy="34" rx="30" ry="10" fill="#fff" opacity=".85"/>' + rays2(50, 40, 10, 40, 14, "#fff3c4", 1.2, 90) + '<path d="M40 40l24 24 4-4-24-24z" fill="'.concat(G, '"/><path d="M64 64l10 6-4-10z" fill="').concat(G, '"/><path d="M48 48l-6 14 12-6z" fill="#fff"/><path d="M50 50h10v10l-5-3-5 3z" fill="#c4392f"/>') + '<path d="M10 106c20-6 40 4 80-2v22H10z" fill="#4a7aa8"/>' + [26, 50, 74].map((x) => '<rect x="'.concat(x - 6, '" y="104" width="12" height="10" rx="2" fill="#7a8494"/><circle cx="').concat(x, '" cy="100" r="3.2" fill="#f1d3b5"/>')).join("");
+      case 21:
+        return sparkles2(id, 10, 22, 124) + glow(50, 73, 30) + '<ellipse cx="50" cy="73" rx="22" ry="34" fill="none" stroke="#4c9a52" stroke-width="5"/><ellipse cx="50" cy="73" rx="22" ry="34" fill="none" stroke="#7cc47f" stroke-width="2" stroke-dasharray="3 4"/><path d="M46 38c-6-4-10 0-8 4 4 0 6-2 8-4zM54 38c6-4 10 0 8 4-4 0-6-2-8-4zM46 108c-6 4-10 0-8-4 4 0 6 2 8 4zM54 108c6 4 10 0 8-4-4 0-6 2-8 4z" fill="#c4392f"/>' + '<path d="'.concat(starPath2(50, 73, 10, 4, 5), '" fill="#fff8d6"/>') + [[18, 30], [82, 30], [18, 118], [82, 118]].map(([x, y]) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r="5" fill="#fff" opacity=".85"/>')).join("");
+    }
+    return "";
   }, faceSvg2 = function(c) {
-    const bg = c.major ? "#1d2436" : "#fbfaf5", fg = c.major ? "#e9c46a" : c.suit.c, ink = c.major ? "#f3efe6" : "#1d2436";
-    return '<svg viewBox="0 0 100 160" role="img" aria-label="'.concat(c.name, '"><rect x="1" y="1" width="98" height="158" rx="8" fill="').concat(bg, '" stroke="').concat(fg, '" stroke-width="2"/><rect x="6" y="6" width="88" height="148" rx="5" fill="none" stroke="').concat(fg, '" stroke-width=".8" opacity=".6"/>\n   <text x="50" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="').concat(fg, '" font-family="Georgia,serif">').concat(c.num, '</text>\n   <g transform="translate(0 46)">').concat(symSvg2(c.sym, fg, c.major ? 0 : c.rank >= 1 && c.rank <= 9 ? c.rank + 1 : 0), '</g>\n   <text x="50" y="140" text-anchor="middle" font-size="').concat(c.name.length > 6 ? 9.5 : 12, '" font-weight="700" fill="').concat(ink, '" font-family="Nanum Myeongjo,serif">').concat(c.name, "</text></svg>");
+    const u = ++TU;
+    const frame = '<rect x="1" y="1" width="98" height="158" rx="8" fill="#14182a"/><rect x="3.5" y="3.5" width="93" height="153" rx="6" fill="none" stroke="url(#gd'.concat(u, ')" stroke-width="2"/><rect x="7" y="7" width="86" height="146" rx="4" fill="none" stroke="url(#gd').concat(u, ')" stroke-width=".6" opacity=".8"/>');
+    const corner = (x, y, r) => '<g transform="translate('.concat(x, " ").concat(y, ") rotate(").concat(r, ')"><path d="M0 0h7M0 0v7" stroke="url(#gd').concat(u, ')" stroke-width="1.2"/><circle cx="2.4" cy="2.4" r="1.1" fill="url(#gd').concat(u, ')"/></g>');
+    const corners = corner(8, 8, 0) + corner(92, 8, 90) + corner(92, 152, 180) + corner(8, 152, 270);
+    const banner = (t) => '<path d="M12 132h76l-4 6 4 6H12l4-6z" fill="url(#gd'.concat(u, ')"/><text x="50" y="141" text-anchor="middle" font-size="').concat(t.length > 7 ? 6.8 : t.length > 5 ? 8 : 9, '" font-weight="800" fill="#3b2a0a" font-family="Nanum Myeongjo,serif">').concat(t, "</text>");
+    const num = '<circle cx="50" cy="14" r="7" fill="#14182a" stroke="url(#gd'.concat(u, ')" stroke-width="1"/><text x="50" y="16.8" text-anchor="middle" font-size="').concat(c.num.length > 3 ? 5 : c.num.length > 2 ? 6 : 7.5, '" font-weight="700" fill="#f4d98b" font-family="Georgia,serif">').concat(c.num, "</text>");
+    let scene;
+    if (c.major) {
+      const [t, b] = MSKY[c.id];
+      scene = defsFor2(u, t, b) + frame + '<g clip-path="url(#cp'.concat(u, ')"><rect x="10" y="20" width="80" height="106" fill="url(#sk').concat(u, ')"/>').concat(majorScene2(c.id, u), "</g>");
+    } else {
+      const s = c.suit, tint = { wand: ["#4a1f14", "#c2410c"], cup: ["#0c2a4a", "#3b82c4"], sword: ["#1f2937", "#94a3b8"], coin: ["#3a2a06", "#b7882a"] }[s.sym];
+      scene = defsFor2(u, tint[0], tint[1]) + frame + '<g clip-path="url(#cp'.concat(u, ')"><rect x="10" y="20" width="80" height="106" fill="url(#sk').concat(u, ')"/>').concat(sparkles2(c.id, 8, 22, 124), '<path d="M10 112c20-6 40 4 80-2v16H10z" fill="#000" opacity=".2"/>');
+      const r = c.rank;
+      if (r === 0) {
+        scene += '<circle cx="50" cy="72" r="30" fill="url(#gl'.concat(u, ')"/>') + rays2(50, 72, 24, 34, 16, "#ffe7a3", 1, 11) + '<g transform="translate(-10 36) scale(1.2)">'.concat(suitIcon2(s.sym, u), "</g>");
+      } else if (r <= 9) {
+        const n = r + 1, cols = n <= 3 ? 1 : 2, rows = Math.ceil(n / cols), cellH = 100 / rows, sc = Math.min(0.62, cellH / 46);
+        for (let i = 0; i < n; i++) {
+          const row = i / cols | 0, col = i % cols, lastOdd = cols === 2 && n % 2 === 1 && row === rows - 1, cx = cols === 1 || lastOdd ? 50 : col ? 67 : 33, cy = 22 + row * cellH + cellH / 2;
+          scene += '<g transform="translate('.concat((cx - 50 * sc).toFixed(1), " ").concat((cy - 30 * sc).toFixed(1), ") scale(").concat(sc.toFixed(3), ')">').concat(suitIcon2(s.sym, u), "</g>");
+        }
+      } else {
+        const crownPts = { 10: "", 11: "", 12: "M36 50l4-14 6 8 4-12 4 12 6-8 4 14z", 13: "M32 50l3-16 7 9 4-14 4 14 7-9 3 16z" }[r];
+        scene += '<circle cx="50" cy="74" r="28" fill="url(#gl'.concat(u, ')"/>');
+        if (r === 10) scene += '<path d="M38 44h24v14H38z" fill="#f3e7c3"/><circle cx="38" cy="51" r="3" fill="#e2b54a"/><circle cx="62" cy="51" r="3" fill="#e2b54a"/><path d="M42 48h16M42 52h12M42 56h14" stroke="#8a6512" stroke-width=".8"/>';
+        if (r === 11) scene += '<path d="M40 56c0-10 4-16 10-16s10 6 10 16v2H40z" fill="url(#sv'.concat(u, ')" stroke="#6b7280" stroke-width=".6"/><path d="M42 48h16" stroke="#475569" stroke-width="1.6"/><path d="M50 40c2-6 8-8 10-6-2 2-6 4-10 6z" fill="#c4392f"/>');
+        if (crownPts) scene += '<path d="'.concat(crownPts, '" fill="url(#gd').concat(u, ')" stroke="#8a6512" stroke-width=".6"/>') + (r === 13 ? '<circle cx="50" cy="40" r="2" fill="#c4392f"/><circle cx="40" cy="44" r="1.6" fill="#2a5a9b"/><circle cx="60" cy="44" r="1.6" fill="#2a5a9b"/>' : '<circle cx="50" cy="42" r="1.8" fill="#c4392f"/>');
+        scene += '<g transform="translate(10 57) scale(.8)">'.concat(suitIcon2(s.sym, u), "</g>");
+      }
+      scene += "</g>";
+    }
+    return '<svg viewBox="0 0 100 160" role="img" aria-label="'.concat(c.name, '">').concat(scene).concat(corners).concat(num).concat(banner(c.name), "</svg>");
   }, rng2 = function(seed) {
     let a = seed >>> 0;
     return () => {
@@ -1527,7 +1605,7 @@ details.opt{grid-column:1/-1}details.opt summary{cursor:pointer;color:var(--mute
     $("pPick").hidden = !others.length;
     renderWho2();
   };
-  var sunLon = sunLon2, findTerm = findTerm2, tenGod = tenGod2, unseong = unseong2, calc = calc2, favor = favor2, scorePillar = scorePillar2, why = why2, luckyEl = luckyEl2, renderFortune = renderFortune2, natalScore = natalScore2, renderLife = renderLife2, render = render2, readP = readP2, saveP = saveP2, loadP = loadP2, wire = wire2, renderHome = renderHome2, todayInfo = todayInfo2, renderToday = renderToday2, renderMatch = renderMatch2, renderDw = renderDw2, personOf = personOf2, favorFor = favorFor2, scoreFor = scoreFor2, renderMatchMore = renderMatchMore2, segSync = segSync2, dayStemOf = dayStemOf2, renderWho = renderWho2, whoClose = whoClose2, card = card2, symSvg = symSvg2, faceSvg = faceSvg2, rng = rng2, hashStr = hashStr2, shuffleDeck = shuffleDeck2, tarotStart = tarotStart2, tarotPick = tarotPick2, lackEls = lackEls2, tarotRead = tarotRead2, signOf = signOf2, zMatch = zMatch2, zPeriod = zPeriod2, zFortune = zFortune2, solarOf = solarOf2, zWheel = zWheel2, renderZodiac = renderZodiac2, route = route2, formObj = formObj2, fillForm = fillForm2, saveProfiles = saveProfiles2, loadProfiles = loadProfiles2, showProfile = showProfile2, setDemo = setDemo2, editMode = editMode2, renderProfiles = renderProfiles2;
+  var sunLon = sunLon2, findTerm = findTerm2, tenGod = tenGod2, unseong = unseong2, calc = calc2, favor = favor2, scorePillar = scorePillar2, why = why2, luckyEl = luckyEl2, renderFortune = renderFortune2, natalScore = natalScore2, renderLife = renderLife2, render = render2, readP = readP2, saveP = saveP2, loadP = loadP2, wire = wire2, renderHome = renderHome2, todayInfo = todayInfo2, renderToday = renderToday2, renderMatch = renderMatch2, renderDw = renderDw2, personOf = personOf2, favorFor = favorFor2, scoreFor = scoreFor2, renderMatchMore = renderMatchMore2, segSync = segSync2, dayStemOf = dayStemOf2, renderWho = renderWho2, whoClose = whoClose2, card = card2, starPath = starPath2, rays = rays2, sparkles = sparkles2, suitIcon = suitIcon2, defsFor = defsFor2, majorScene = majorScene2, faceSvg = faceSvg2, rng = rng2, hashStr = hashStr2, shuffleDeck = shuffleDeck2, tarotStart = tarotStart2, tarotPick = tarotPick2, lackEls = lackEls2, tarotRead = tarotRead2, signOf = signOf2, zMatch = zMatch2, zPeriod = zPeriod2, zFortune = zFortune2, solarOf = solarOf2, zWheel = zWheel2, renderZodiac = renderZodiac2, route = route2, formObj = formObj2, fillForm = fillForm2, saveProfiles = saveProfiles2, loadProfiles = loadProfiles2, showProfile = showProfile2, setDemo = setDemo2, editMode = editMode2, renderProfiles = renderProfiles2;
   const GAN = "\u7532\u4E59\u4E19\u4E01\u620A\u5DF1\u5E9A\u8F9B\u58EC\u7678", GK = "\uAC11\uC744\uBCD1\uC815\uBB34\uAE30\uACBD\uC2E0\uC784\uACC4", JI = "\u5B50\u4E11\u5BC5\u536F\u8FB0\u5DF3\u5348\u672A\u7533\u9149\u620C\u4EA5", JK = "\uC790\uCD95\uC778\uBB18\uC9C4\uC0AC\uC624\uBBF8\uC2E0\uC720\uC220\uD574";
   const ANI = ["\uC950", "\uC18C", "\uD638\uB791\uC774", "\uD1A0\uB07C", "\uC6A9", "\uBC40", "\uB9D0", "\uC591", "\uC6D0\uC22D\uC774", "\uB2ED", "\uAC1C", "\uB3FC\uC9C0"];
   const EL = ["\uBAA9", "\uD654", "\uD1A0", "\uAE08", "\uC218"], ELH = "\u6728\u706B\u571F\u91D1\u6C34";
@@ -1923,7 +2001,40 @@ details.opt{grid-column:1/-1}details.opt summary{cursor:pointer;color:var(--mute
     ["\uACBD\uD5D8\uACFC \uB9AC\uB354\uC2ED\uC73C\uB85C \uC8FC\uB3C4\uAD8C\uC744 \uC7A1\uC2B5\uB2C8\uB2E4.", "\uAD8C\uC704\uC801\uC774\uAC70\uB098 \uACE0\uC9D1\uC2A4\uB7EC\uC6CC\uC9C0\uAE30 \uC26C\uC6CC\uC694.", "\uB9AC\uB354\uC2ED"]
   ];
   const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
-  const BACK = '<svg viewBox="0 0 100 160" aria-hidden="true"><rect x="1" y="1" width="98" height="158" rx="8" fill="#1d2436" stroke="#c4392f" stroke-width="2"/><rect x="7" y="7" width="86" height="146" rx="5" fill="none" stroke="#e9c46a" stroke-width=".8"/>\n <g stroke="#e9c46a" stroke-width=".6" opacity=".35" fill="none"><circle cx="50" cy="80" r="34"/><circle cx="50" cy="80" r="26"/><path d="M50 30v100M16 80h68M26 56l48 48M74 56l-48 48"/></g>\n <rect x="36" y="60" width="28" height="40" rx="4" fill="#c4392f"/><text x="50" y="77" text-anchor="middle" font-size="12" fill="#fff" font-family="serif" font-weight="700">\u904B</text><text x="50" y="94" text-anchor="middle" font-size="12" fill="#fff" font-family="serif" font-weight="700">\u547D</text></svg>';
+  let TU = 0;
+  const MSKY = [
+    ["#3a7bd5", "#f6d365"],
+    ["#2b1055", "#d6a2e8"],
+    ["#0f2027", "#2c5364"],
+    ["#1e5631", "#a4de02"],
+    ["#7f1d1d", "#f59e0b"],
+    ["#3b2667", "#bc78ec"],
+    ["#ff9a9e", "#fad0c4"],
+    ["#1f4068", "#e43f5a"],
+    ["#f7971e", "#ffd200"],
+    ["#0b0c2a", "#2d3a6b"],
+    ["#355c7d", "#c06c84"],
+    ["#232526", "#8e9eab"],
+    ["#134e5e", "#71b280"],
+    ["#141e30", "#a8a8a8"],
+    ["#4ca1af", "#f3e7c3"],
+    ["#1a0000", "#6b0f1a"],
+    ["#0f0c29", "#ef4444"],
+    ["#0b1d4f", "#5ac8fa"],
+    ["#0b0f2e", "#3f4c8a"],
+    ["#fbab3c", "#fde68a"],
+    ["#4b6cb7", "#f8c8dc"],
+    ["#41295a", "#2f0743"]
+  ];
+  const BACK = (() => {
+    const u = "bk";
+    let rr = "";
+    for (let i = 0; i < 24; i++) {
+      const a = i * 15 * Math.PI / 180;
+      rr += '<path d="M'.concat((50 + 20 * Math.cos(a)).toFixed(1), ",").concat((80 + 20 * Math.sin(a)).toFixed(1), "L").concat((50 + 38 * Math.cos(a + 0.06)).toFixed(1), ",").concat((80 + 38 * Math.sin(a + 0.06)).toFixed(1), "L").concat((50 + 38 * Math.cos(a - 0.06)).toFixed(1), ",").concat((80 + 38 * Math.sin(a - 0.06)).toFixed(1), 'Z" fill="#e9c46a" opacity="').concat(i % 2 ? 0.25 : 0.5, '"/>');
+    }
+    return '<svg viewBox="0 0 100 160" aria-hidden="true"><defs><linearGradient id="gd'.concat(u, '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".45" stop-color="#e2b54a"/><stop offset="1" stop-color="#9a6b12"/></linearGradient><radialGradient id="bg').concat(u, '" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2d3a6b"/><stop offset="1" stop-color="#0d1124"/></radialGradient></defs>\n <rect x="1" y="1" width="98" height="158" rx="8" fill="url(#bg').concat(u, ')"/><rect x="3.5" y="3.5" width="93" height="153" rx="6" fill="none" stroke="url(#gd').concat(u, ')" stroke-width="2"/><rect x="7" y="7" width="86" height="146" rx="4" fill="none" stroke="url(#gd').concat(u, ')" stroke-width=".6"/>\n ').concat(sparkles2(999, 26, 12, 148)).concat(rr, '<circle cx="50" cy="80" r="38" fill="none" stroke="url(#gd').concat(u, ')" stroke-width=".8"/><circle cx="50" cy="80" r="20" fill="#0d1124" stroke="url(#gd').concat(u, ')" stroke-width="1"/>\n ').concat([[50, 24], [50, 136]].map(([x, y]) => '<path d="'.concat(starPath2(x, y, 6, 2.2, 8), '" fill="url(#gd').concat(u, ')"/>')).join(""), '\n <path d="M44 12c-6 0-6-4 0-4M56 12c6 0 6-4 0-4M44 148c-6 0-6 4 0 4M56 148c6 0 6 4 0 4" stroke="url(#gd').concat(u, ')" stroke-width=".8" fill="none"/>\n <rect x="39" y="66" width="22" height="28" rx="3" fill="#c4392f" stroke="#f4d98b" stroke-width=".6"/><text x="50" y="78.5" text-anchor="middle" font-size="9" fill="#fff" font-family="serif" font-weight="700">\u904B</text><text x="50" y="90" text-anchor="middle" font-size="9" fill="#fff" font-family="serif" font-weight="700">\u547D</text></svg>');
+  })();
   const SPREADS = {
     today: { t: "\uC624\uB298\uC758 \uCE74\uB4DC", d: "\uD558\uB8E8\uC5D0 \uD55C \uC7A5, \uC624\uB298\uC744 \uBE44\uCD94\uB294 \uCE74\uB4DC", pos: ["\uC624\uB298"], n: 1 },
     ppf: { t: "\uACFC\uAC70 \xB7 \uD604\uC7AC \xB7 \uBBF8\uB798", d: "\uD750\uB984\uC744 \uC138 \uC7A5\uC73C\uB85C \uC77D\uAE30", pos: ["\uACFC\uAC70", "\uD604\uC7AC", "\uBBF8\uB798"], n: 3 },

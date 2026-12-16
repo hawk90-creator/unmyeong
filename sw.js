@@ -1,5 +1,5 @@
 /* 운명(運命) 서비스 워커: 앱 파일은 기기에 저장해 오프라인에서도 열리게 하고, 글꼴은 처음 받은 뒤 보관합니다. */
-const VERSION = 'unmyeong-v10';
+const VERSION = 'unmyeong-v11';
 const APP = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(APP)).then(() => self.skipWaiting()));
