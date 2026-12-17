@@ -113,6 +113,17 @@ d.textContent='앱 오류가 발생했어요. 이 화면을 캡처해 보내 주
 .tile b{font-size:17px}.tile small{color:var(--mute);font-size:13px;line-height:1.4}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;flex-wrap:wrap;gap:4px 12px}
 .install{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.install p{margin:2px 0 0;font-size:14px;color:var(--mute)}.install button{flex:none}
+.install .ic{flex:none;display:block;width:44px;height:44px}.install .ic img{display:block;width:44px;height:44px;border-radius:11px}
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet .sb{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45)}
+.sheet .sp2{position:relative;width:min(480px,100%);max-height:86vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));animation:sup .25s ease}
+@keyframes sup{from{transform:translateY(40px);opacity:0}}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sheet .sh b{font-size:18px}.sheet .sh button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:40px;width:40px;padding:0;border-radius:50%}
+.itabs{display:flex;gap:6px;margin-bottom:12px}.itabs button{flex:1;min-height:40px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:14px}.itabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.isteps{list-style:none;margin:0;padding:0;counter-reset:st}.isteps li{counter-increment:st;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.isteps li:before{content:counter(st);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.isteps svg{vertical-align:-5px}.inote{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.kbar{position:fixed;left:8px;right:8px;top:8px;z-index:60;background:#fee500;color:#191919;border-radius:14px;padding:12px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.2)}.kbar b{display:block;margin-bottom:4px}.kbar button{margin-top:8px;background:#191919;color:#fff;min-height:40px;width:100%}
 .credit{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}.credit b{font-size:20px;color:var(--ink)}
 .pchips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.pchips::-webkit-scrollbar{display:none}
 .pc{flex:none;min-height:38px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:15px}
@@ -134,6 +145,7 @@ d.textContent='앱 오류가 발생했어요. 이 화면을 캡처해 보내 주
   <div class="hero"><p class="hi" id="hHi">나의 사주</p><h2 id="hName">—</h2>
     <div class="mini" id="hMini"></div><p class="sum" id="hSum"></p></div>
   <div class="pchips" id="hChips" aria-label="저장된 사람"></div>
+  <div class="install" id="inst" hidden><i class="ic"><img src="icon-192.png" alt="" width="44" height="44"></i><div><b>운명을 앱으로 설치하세요</b><p id="instTxt">홈 화면 아이콘으로 바로 열리고, 인터넷이 없어도 볼 수 있어요.</p></div><button type="button" id="instBtn">설치</button></div>
   <div class="demo" id="hDemo" hidden>지금은 예시 사주를 보여 주고 있어요. <a href="#me">내 생년월일 입력하기</a></div>
   <a class="todaybar" href="#today"><span class="sc" id="hScore">—</span><div><p id="hToday">오늘의 운세</p><small id="hTodayDate"></small></div></a>
   <div class="tiles">
@@ -147,7 +159,10 @@ d.textContent='앱 오류가 발생했어요. 이 화면을 캡처해 보내 주
     <a class="tile" href="#chart"><i style="background:#1d2436"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="3.5" height="16" rx="1"/><rect x="8.5" y="4" width="3.5" height="16" rx="1"/><rect x="14" y="4" width="3.5" height="16" rx="1"/><path d="M20 4v16"/></svg></i><b>내 사주 명식</b><small>원국·오행·십성·대운 표</small></a>
     <a class="tile wide" href="#me"><i style="background:#62646b"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><b>내 정보</b><small>생년월일·시간 수정</small></a>
   </div>
-  <div class="install" id="inst" hidden><div><b>운명을 앱으로 설치하세요</b><p id="instTxt">홈 화면 아이콘으로 바로 열리고, 인터넷이 없어도 볼 수 있어요.</p></div><button type="button" id="instBtn">설치</button></div>
+  <div class="sheet" id="instSheet" hidden role="dialog" aria-modal="true" aria-labelledby="isT"><div class="sb" id="instBg"></div><div class="sp2">
+    <div class="sh"><b id="isT">홈 화면에 앱 설치하기</b><button type="button" id="instX" aria-label="닫기">✕</button></div>
+    <div class="itabs" role="tablist" id="instTabs"><button type="button" data-k="ios">아이폰</button><button type="button" data-k="and">안드로이드</button><button type="button" data-k="sam">삼성 인터넷</button></div>
+    <div id="instBody"></div></div></div>
   <p class="small mute" style="margin-top:18px">모든 풀이는 전통 명리학을 단순하게 옮긴 것으로 재미와 참고용입니다.</p>
 </section>
 <style>
@@ -1604,8 +1619,16 @@ details.opt{grid-column:1/-1}details.opt summary{cursor:pointer;color:var(--mute
     $("pPick").innerHTML = others.length ? '<span class="small mute">\uC800\uC7A5\uB41C \uC0AC\uB78C\uACFC \uBC14\uB85C \uBCF4\uAE30</span>'.concat(others.map((x) => '<button type="button" class="pc" data-id="'.concat(x.id, '">').concat(esc(pLabel(x)), "</button>")).join("")) : "";
     $("pPick").hidden = !others.length;
     renderWho2();
+  }, instTab2 = function(k) {
+    document.querySelectorAll("#instTabs button").forEach((b) => b.classList.toggle("on", b.dataset.k === k));
+    $("instBody").innerHTML = STEPS[k];
+  }, instOpen2 = function() {
+    instTab2(isIOS ? "ios" : isSam ? "sam" : "and");
+    $("instSheet").hidden = false;
+  }, instClose2 = function() {
+    $("instSheet").hidden = true;
   };
-  var sunLon = sunLon2, findTerm = findTerm2, tenGod = tenGod2, unseong = unseong2, calc = calc2, favor = favor2, scorePillar = scorePillar2, why = why2, luckyEl = luckyEl2, renderFortune = renderFortune2, natalScore = natalScore2, renderLife = renderLife2, render = render2, readP = readP2, saveP = saveP2, loadP = loadP2, wire = wire2, renderHome = renderHome2, todayInfo = todayInfo2, renderToday = renderToday2, renderMatch = renderMatch2, renderDw = renderDw2, personOf = personOf2, favorFor = favorFor2, scoreFor = scoreFor2, renderMatchMore = renderMatchMore2, segSync = segSync2, dayStemOf = dayStemOf2, renderWho = renderWho2, whoClose = whoClose2, card = card2, starPath = starPath2, rays = rays2, sparkles = sparkles2, suitIcon = suitIcon2, defsFor = defsFor2, majorScene = majorScene2, faceSvg = faceSvg2, rng = rng2, hashStr = hashStr2, shuffleDeck = shuffleDeck2, tarotStart = tarotStart2, tarotPick = tarotPick2, lackEls = lackEls2, tarotRead = tarotRead2, signOf = signOf2, zMatch = zMatch2, zPeriod = zPeriod2, zFortune = zFortune2, solarOf = solarOf2, zWheel = zWheel2, renderZodiac = renderZodiac2, route = route2, formObj = formObj2, fillForm = fillForm2, saveProfiles = saveProfiles2, loadProfiles = loadProfiles2, showProfile = showProfile2, setDemo = setDemo2, editMode = editMode2, renderProfiles = renderProfiles2;
+  var sunLon = sunLon2, findTerm = findTerm2, tenGod = tenGod2, unseong = unseong2, calc = calc2, favor = favor2, scorePillar = scorePillar2, why = why2, luckyEl = luckyEl2, renderFortune = renderFortune2, natalScore = natalScore2, renderLife = renderLife2, render = render2, readP = readP2, saveP = saveP2, loadP = loadP2, wire = wire2, renderHome = renderHome2, todayInfo = todayInfo2, renderToday = renderToday2, renderMatch = renderMatch2, renderDw = renderDw2, personOf = personOf2, favorFor = favorFor2, scoreFor = scoreFor2, renderMatchMore = renderMatchMore2, segSync = segSync2, dayStemOf = dayStemOf2, renderWho = renderWho2, whoClose = whoClose2, card = card2, starPath = starPath2, rays = rays2, sparkles = sparkles2, suitIcon = suitIcon2, defsFor = defsFor2, majorScene = majorScene2, faceSvg = faceSvg2, rng = rng2, hashStr = hashStr2, shuffleDeck = shuffleDeck2, tarotStart = tarotStart2, tarotPick = tarotPick2, lackEls = lackEls2, tarotRead = tarotRead2, signOf = signOf2, zMatch = zMatch2, zPeriod = zPeriod2, zFortune = zFortune2, solarOf = solarOf2, zWheel = zWheel2, renderZodiac = renderZodiac2, route = route2, formObj = formObj2, fillForm = fillForm2, saveProfiles = saveProfiles2, loadProfiles = loadProfiles2, showProfile = showProfile2, setDemo = setDemo2, editMode = editMode2, renderProfiles = renderProfiles2, instTab = instTab2, instOpen = instOpen2, instClose = instClose2;
   const GAN = "\u7532\u4E59\u4E19\u4E01\u620A\u5DF1\u5E9A\u8F9B\u58EC\u7678", GK = "\uAC11\uC744\uBCD1\uC815\uBB34\uAE30\uACBD\uC2E0\uC784\uACC4", JI = "\u5B50\u4E11\u5BC5\u536F\u8FB0\u5DF3\u5348\u672A\u7533\u9149\u620C\u4EA5", JK = "\uC790\uCD95\uC778\uBB18\uC9C4\uC0AC\uC624\uBBF8\uC2E0\uC720\uC220\uD574";
   const ANI = ["\uC950", "\uC18C", "\uD638\uB791\uC774", "\uD1A0\uB07C", "\uC6A9", "\uBC40", "\uB9D0", "\uC591", "\uC6D0\uC22D\uC774", "\uB2ED", "\uAC1C", "\uB3FC\uC9C0"];
   const EL = ["\uBAA9", "\uD654", "\uD1A0", "\uAE08", "\uC218"], ELH = "\u6728\u706B\u571F\u91D1\u6C34";
@@ -2422,32 +2445,59 @@ details.opt{grid-column:1/-1}details.opt summary{cursor:pointer;color:var(--mute
     window.addEventListener("hashchange", () => document.body.classList.remove("hide"));
   }
   let deferred = null;
-  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const UA = navigator.userAgent, standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(UA) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, isAnd = /android/i.test(UA), isKakao = /KAKAOTALK/i.test(UA), isSam = /SamsungBrowser/i.test(UA), inApp = isKakao || /NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|BAND\//i.test(UA), isIOSChrome = /CriOS|FxiOS|EdgiOS/i.test(UA);
+  const SHARE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a7de1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="\uACF5\uC720 \uBC84\uD2BC"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>', PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="\uCD94\uAC00"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>', DOTS = '<b aria-label="\uBA54\uB274">\u22EE</b>', BURGER = '<b aria-label="\uBA54\uB274">\u2261</b>';
+  const STEPS = {
+    ios: '<ol class="isteps"><li><div><b>Safari</b>\uB85C \uC774 \uC8FC\uC18C\uB97C \uC5EC\uC138\uC694.'.concat(isIOS && (inApp || isIOSChrome) ? ' <span class="hl">\uC9C0\uAE08\uC740 Safari\uAC00 \uC544\uB2C8\uC5D0\uC694.</span>' : "", '<br><small class="mute">\uCE74\uD1A1\xB7\uB124\uC774\uBC84 \uC571 \uC548\uC5D0\uC11C\uB294 \uC124\uCE58\uAC00 \uC548 \uB3FC\uC694. \uC624\uB978\uCABD \uC544\uB798(\uB610\uB294 \uC704) \uBA54\uB274\uC5D0\uC11C "Safari\uB85C \uC5F4\uAE30"\uB97C \uB204\uB974\uC138\uC694.</small></div></li>\n  <li><div>\uD654\uBA74 \uC544\uB798(\uB610\uB294 \uC8FC\uC18C\uCC3D \uC606)\uC758 \uACF5\uC720 \uBC84\uD2BC ').concat(SHARE, " \uC744 \uB204\uB974\uC138\uC694.</div></li>\n  <li><div>\uBAA9\uB85D\uC744 \uC704\uB85C \uC62C\uB824 <b>\uD648 \uD654\uBA74\uC5D0 \uCD94\uAC00</b> ").concat(PLUS, ' \uB97C \uB204\uB974\uC138\uC694.<br><small class="mute">\uC548 \uBCF4\uC774\uBA74 \uBAA9\uB85D \uB9E8 \uC544\uB798 "\uC791\uC5C5 \uD3B8\uC9D1"\uC5D0\uC11C \uCD94\uAC00\uD560 \uC218 \uC788\uC5B4\uC694.</small></div></li>\n  <li><div>\uC774\uB984\uC774 "\uC6B4\uBA85"\uC778\uC9C0 \uD655\uC778\uD558\uACE0 \uC624\uB978\uCABD \uC704 <b>\uCD94\uAC00</b>\uB97C \uB204\uB974\uC138\uC694. \uD648 \uD654\uBA74\uC5D0 \u904B\u547D \uC544\uC774\uCF58\uC774 \uC0DD\uACA8\uC694.</div></li></ol>\n  <p class="inote">iOS 16.4 \uC774\uC0C1\uC5D0\uC11C\uB294 Chrome \uC571\uC758 \uACF5\uC720 \uBC84\uD2BC\uC5D0\uC11C\uB3C4 "\uD648 \uD654\uBA74\uC5D0 \uCD94\uAC00"\uB97C \uD560 \uC218 \uC788\uC5B4\uC694.</p>'),
+    and: '<ol class="isteps"><li><div><b>Chrome</b>\uC73C\uB85C \uC774 \uC8FC\uC18C\uB97C \uC5EC\uC138\uC694.<br><small class="mute">\uCE74\uD1A1 \uC548\uC5D0\uC11C \uC5F4\uB838\uB2E4\uBA74 \uC624\uB978\uCABD \uC544\uB798 \u22EE \u2192 "\uB2E4\uB978 \uBE0C\uB77C\uC6B0\uC800\uB85C \uC5F4\uAE30"\uB97C \uB204\uB974\uC138\uC694.</small></div></li>\n  <li><div>\uD648 \uD654\uBA74\uC758 <b>\uC124\uCE58</b> \uBC84\uD2BC\uC744 \uB204\uB974\uAC70\uB098, \uC624\uB978\uCABD \uC704 '.concat(DOTS, ' \uBA54\uB274\uC5D0\uC11C <b>\uC571 \uC124\uCE58</b>(\uB610\uB294 "\uD648 \uD654\uBA74\uC5D0 \uCD94\uAC00")\uB97C \uB204\uB974\uC138\uC694.</div></li>\n  <li><div>\uC548\uB0B4 \uCC3D\uC5D0\uC11C <b>\uC124\uCE58</b>\uB97C \uB204\uB974\uBA74 \uC571 \uC11C\uB78D\uACFC \uD648 \uD654\uBA74\uC5D0 \u904B\u547D \uC544\uC774\uCF58\uC774 \uC0DD\uACA8\uC694.</div></li></ol>'),
+    sam: '<ol class="isteps"><li><div><b>\uC0BC\uC131 \uC778\uD130\uB137</b>\uC73C\uB85C \uC774 \uC8FC\uC18C\uB97C \uC5EC\uC138\uC694.</div></li>\n  <li><div>\uC8FC\uC18C\uCC3D\uC758 \uC124\uCE58 \uC544\uC774\uCF58(\uC544\uB798 \uD654\uC0B4\uD45C)\uC774 \uBCF4\uC774\uBA74 \uB204\uB974\uC138\uC694. \uC5C6\uC73C\uBA74 \uC544\uB798\uCABD '.concat(BURGER, " \uBA54\uB274\uB97C \uB204\uB974\uC138\uC694.</div></li>\n  <li><div><b>\uD604\uC7AC \uD398\uC774\uC9C0 \uCD94\uAC00 \u2192 \uD648 \uD654\uBA74</b>\uC744 \uB204\uB974\uACE0 <b>\uCD94\uAC00</b>\uB97C \uB204\uB974\uC138\uC694.</div></li></ol>")
+  };
+  $("instTabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) instTab2(b.dataset.k);
+  });
+  $("instX").addEventListener("click", instClose2);
+  $("instBg").addEventListener("click", instClose2);
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferred = e;
-    if (!standalone) {
-      $("inst").hidden = false;
-      $("instBtn").hidden = false;
-    }
   });
   $("instBtn").addEventListener("click", async () => {
-    if (!deferred) return;
-    deferred.prompt();
-    try {
-      await deferred.userChoice;
-    } catch (e) {
-    }
-    deferred = null;
-    $("inst").hidden = true;
+    if (deferred) {
+      deferred.prompt();
+      try {
+        await deferred.userChoice;
+      } catch (e) {
+      }
+      deferred = null;
+    } else instOpen2();
   });
   window.addEventListener("appinstalled", () => {
     $("inst").hidden = true;
+    instClose2();
   });
-  if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent) && location.protocol === "https:") {
+  if (!standalone) {
     $("inst").hidden = false;
-    $("instBtn").hidden = true;
-    $("instTxt").textContent = 'Safari \uC544\uB798\uCABD \uACF5\uC720 \uBC84\uD2BC\uC744 \uB204\uB974\uACE0 "\uD648 \uD654\uBA74\uC5D0 \uCD94\uAC00"\uB97C \uC120\uD0DD\uD558\uC138\uC694.';
+    $("instBtn").textContent = isIOS ? "\uBC29\uBC95 \uBCF4\uAE30" : "\uC124\uCE58";
+    $("instTxt").textContent = isIOS ? inApp || isIOSChrome ? 'Safari\uB85C \uC5F4\uC5B4 "\uD648 \uD654\uBA74\uC5D0 \uCD94\uAC00"\uB97C \uB204\uB974\uBA74 \uC571\uCC98\uB7FC \uC4F8 \uC218 \uC788\uC5B4\uC694.' : '\uACF5\uC720 \uBC84\uD2BC \u2192 "\uD648 \uD654\uBA74\uC5D0 \uCD94\uAC00"\uB85C \uC571\uCC98\uB7FC \uC124\uCE58\uD558\uC138\uC694.' : "\uD648 \uD654\uBA74 \uC544\uC774\uCF58\uC73C\uB85C \uBC14\uB85C \uC5F4\uB9AC\uACE0, \uC778\uD130\uB137\uC774 \uC5C6\uC5B4\uB3C4 \uBCFC \uC218 \uC788\uC5B4\uC694.";
+  }
+  if (isKakao) {
+    let tried = false;
+    try {
+      tried = sessionStorage.getItem("kext") === "1";
+      sessionStorage.setItem("kext", "1");
+    } catch (e) {
+    }
+    const go = () => {
+      location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href.split("#")[0]);
+    };
+    if (!tried) setTimeout(go, 300);
+    const k = document.createElement("div");
+    k.className = "kbar";
+    k.innerHTML = "<b>\uCE74\uCE74\uC624\uD1A1 \uC548\uC5D0\uC11C\uB294 \uC571 \uC124\uCE58\uAC00 \uC548 \uB3FC\uC694</b>" + (isIOS ? "Safari" : "\uAE30\uBCF8 \uBE0C\uB77C\uC6B0\uC800") + '\uB85C \uC5F4\uBA74 \uD648 \uD654\uBA74\uC5D0 \uC124\uCE58\uD560 \uC218 \uC788\uC5B4\uC694.<button type="button">' + (isIOS ? "Safari" : "\uBE0C\uB77C\uC6B0\uC800") + "\uB85C \uC5F4\uAE30</button>";
+    k.querySelector("button").addEventListener("click", go);
+    document.body.appendChild(k);
   }
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     try {
